@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лесная Сказка | Детский оздоровительный лагерь</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>🌲 ЛЕСНАЯ СКАЗКА</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">О лагере</a></li>
+                <li><a href="#shifts">Смены</a></li>
+                <li><a href="#parents">Родителям</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- СЛАЙДЕР -->
+    <section id="home" class="hero-slider">
+        <div class="slider-container">
+            <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/slide1.jpg')">
+                <div class="slide-content">
+                    <h1>Добро пожаловать в «Лесную Сказку»</h1>
+                    <p>Лучший детский лагерь России 2024 года</p>
+                    <a href="#contact" class="btn">Связаться с нами →</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/slide2.jpg')">
+                <div class="slide-content">
+                    <h1>Отдых и оздоровление детей</h1>
+                    <p>4 смены по 21 дню. Более 1500 детей за лето</p>
+                    <a href="#shifts" class="btn">Узнать о сменах →</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/slide3.jpg')">
+                <div class="slide-content">
+                    <h1>Безопасность и комфорт</h1>
+                    <p>Медицинское сопровождение, охрана, лицензии</p>
+                    <a href="#about" class="btn">Подробнее о лагере →</a>
+                </div>
+            </div>
+        </div>
+        <button class="slider-btn prev" onclick="changeSlide(-1)">❮</button>
+        <button class="slider-btn next" onclick="changeSlide(1)">❯</button>
+        <div class="slider-dots">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+        </div>
+    </section>
+
+    <!-- О ЛАГЕРЕ -->
+    <section id="about" class="about">
+        <h2>О лагере «Лесная Сказка»</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p><strong>МАУ ДО ДООЦ «Лесная Сказка»</strong> — это загородный детский оздоровительно-образовательный лагерь в Кстовском районе Нижегородской области.</p>
+                <p>🏆 <strong>Победитель Всероссийского конкурса «Лучший детский лагерь России» (2024 год)</strong></p>
+                <p>🌲 Две базы: «Сказка» и «Чайка»</p>
+                <p>👶 Более 1500 детей за лето</p>
+                <p>📋 Действующие лицензии: образовательная и медицинская</p>
+                <p>📍 Нижегородская область, Кстовский район, д. Горный Борок, д. 1</p>
+            </div>
+            <div class="about-features">
+                <div class="feature">
+                    <span class="feature-icon">🏠</span>
+                    <h4>Проживание</h4>
+                    <p>Комфортные корпуса, 4–6 человек в комнате</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🍽️</span>
+                    <h4>Питание</h4>
+                    <p>5-разовое, сбалансированное меню</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🏥</span>
+                    <h4>Медицина</h4>
+                    <p>Медицинский персонал 24/7</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🎨</span>
+                    <h4>Досуг</h4>
+                    <p>Кружки, мастер-классы, спорт, конкурсы</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СМЕНЫ -->
+    <section id="shifts" class="shifts">
+        <h2>Смены 2026 года</h2>
+        <div class="shifts-cards">
+            <div class="shift-card" onclick="selectShift('Смена №1', '1 июня – 21 июня', '45 000 ₽')">
+                <h3>Смена №1</h3>
+                <p>📅 1 июня – 21 июня</p>
+                <p>👶 7–10 лет</p>
+                <p>💰 45 000 ₽</p>
+                <p>⭐ «Волшебное приключение»</p>
+                <button class="btn btn-shift">Выбрать эту смену →</button>
+            </div>
+            <div class="shift-card" onclick="selectShift('Смена №2', '25 июня – 15 июля', '48 000 ₽')">
+                <h3>Смена №2</h3>
+                <p>📅 25 июня – 15 июля</p>
+                <p>👶 10–14 лет</p>
+                <p>💰 48 000 ₽</p>
+                <p>⭐ «Спорт и здоровье»</p>
+                <button class="btn btn-shift">Выбрать эту смену →</button>
+            </div>
+            <div class="shift-card" onclick="selectShift('Смена №3', '19 июля – 8 августа', '48 000 ₽')">
+                <h3>Смена №3</h3>
+                <p>📅 19 июля – 8 августа</p>
+                <p>👶 7–14 лет</p>
+                <p>💰 48 000 ₽</p>
+                <p>⭐ «Творческая лаборатория»</p>
+                <button class="btn btn-shift">Выбрать эту смену →</button>
+            </div>
+            <div class="shift-card" onclick="selectShift('Смена №4', '12 августа – 1 сентября', '42 000 ₽')">
+                <h3>Смена №4</h3>
+                <p>📅 12 августа – 1 сентября</p>
+                <p>👶 7–12 лет</p>
+                <p>💰 42 000 ₽</p>
+                <p>⭐ «Осенние каникулы»</p>
+                <button class="btn btn-shift">Выбрать эту смену →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- РОДИТЕЛЯМ -->
+    <section id="parents" class="parents">
+        <h2>Родителям</h2>
+        <div class="parents-container">
+            <div class="parents-block">
+                <h3>📋 Документы для заезда</h3>
+                <ul>
+                    <li>✓ Заявление на заезд</li>
+                    <li>✓ Копия свидетельства о рождении</li>
+                    <li>✓ Медицинская справка (форма 079/у)</li>
+                    <li>✓ Справка об эпидокружении</li>
+                    <li>✓ Копия полиса ОМС</li>
+                </ul>
+            </div>
+            <div class="parents-block">
+                <h3>🎒 Что взять ребёнку</h3>
+                <ul>
+                    <li>✓ Одежда по сезону</li>
+                    <li>✓ Спортивная форма</li>
+                    <li>✓ Головной убор</li>
+                    <li>✓ Тапочки, полотенца</li>
+                    <li>✓ Личная гигиена</li>
+                </ul>
+            </div>
+            <div class="parents-block">
+                <h3>🚫 Запрещено</h3>
+                <ul>
+                    <li>✗ Телефоны (сдаются администратору)</li>
+                    <li>✗ Еда (кроме специальных диет)</li>
+                    <li>✗ Колющие/режущие предметы</li>
+                    <li>✗ Ценные вещи</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ + ФОРМА -->
+    <section id="contact" class="contact">
+        <h2>Оставить заявку на путевку</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Контакты</h3>
+                <p>📞 +7 (831) 123-45-67</p>
+                <p>✉ lesnaya-skazka@mail.ru</p>
+                <p>📍 Нижегородская обл., Кстовский район, д. Горный Борок, д. 1</p>
+                <p>⏰ Пн-Пт: 09:00 – 17:00</p>
+                <p>🌲 МАУ ДО ДООЦ «Лесная Сказка»</p>
+                <hr>
+                <p><strong>Как забронировать путевку?</strong></p>
+                <p>1. Выберите смену в разделе «Смены»</p>
+                <p>2. Заполните форму ниже</p>
+                <p>3. Наш администратор свяжется с вами</p>
+            </div>
+            <form id="contact-form" class="contact-form">
+                <input type="text" id="name" name="Name" placeholder="Ваше имя" required>
+                <input type="email" id="email" name="Email" placeholder="Email" required>
+                <input type="tel" id="phone" name="Phone" placeholder="Телефон" required>
+
+                <label for="shift-select" style="font-weight: bold; margin-top: 0.5rem;">Выберите смену:</label>
+                <select id="shift-select" name="Shift" required>
+                    <option value="">— Выберите смену —</option>
+                    <option value="Смена №1 (1–21 июня, 45 000 ₽)">Смена №1 — 1–21 июня, 45 000 ₽</option>
+                    <option value="Смена №2 (25 июня – 15 июля, 48 000 ₽)">Смена №2 — 25 июня – 15 июля, 48 000 ₽</option>
+                    <option value="Смена №3 (19 июля – 8 августа, 48 000 ₽)">Смена №3 — 19 июля – 8 августа, 48 000 ₽</option>
+                    <option value="Смена №4 (12 августа – 1 сентября, 42 000 ₽)">Смена №4 — 12 августа – 1 сентября, 42 000 ₽</option>
+                </select>
+
+                <input type="text" id="child-name" name="ChildName" placeholder="Имя и возраст ребёнка" required>
+                <input type="text" id="child-school" name="ChildSchool" placeholder="Школа, класс (если есть)">
+
+                <textarea id="message" name="Message" placeholder="Дополнительная информация (особенности здоровья, пожелания...)" rows="4"></textarea>
+
+                <button type="submit" class="btn">Отправить заявку на путевку</button>
+            </form>
+        </div>
+        <div id="form-status" class="form-status"></div>
+    </section>
+
+    <footer>
+        <p>© 2026 МАУ ДО ДООЦ «Лесная Сказка». Все права защищены.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
