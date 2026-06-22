@@ -1,35 +1,66 @@
-﻿// ========== СЛАЙДЕР ==========
-let currentSlideIndex = 0;
-const slides = document.querySelectorAll('.slide');
-const dots = document.querySelectorAll('.dot');
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx3tUUiAWO6LsNw5Kh_Eu-qP0WjvBFj1rUBH2pvsxGhMqjBl3T8MIRcEwcGUruUDliwmQ/exec';
+// ========== СЛАЙДЕР ==========
+document.addEventListener('DOMContentLoaded', function() {
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    let currentSlideIndex = 0;
+    let slideInterval;
 
-function showSlide(index) {
-    if (index >= slides.length) currentSlideIndex = 0;
-    if (index < 0) currentSlideIndex = slides.length - 1;
+    function showSlide(index) {
+        if (index >= slides.length) currentSlideIndex = 0;
+        if (index < 0) currentSlideIndex = slides.length - 1;
+        
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === currentSlideIndex);
+        });
+        
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentSlideIndex);
+        });
+    }
 
-    slides.forEach((slide, i) => {
-        slide.classList.toggle('active', i === currentSlideIndex);
-    });
+    function changeSlide(direction) {
+        clearInterval(slideInterval);
+        currentSlideIndex += direction;
+        showSlide(currentSlideIndex);
+        startAutoSlide();
+    }
 
-    dots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === currentSlideIndex);
-    });
-}
+    function goToSlide(index) {
+        clearInterval(slideInterval);
+        currentSlideIndex = index;
+        showSlide(currentSlideIndex);
+        startAutoSlide();
+    }
 
-function changeSlide(direction) {
-    currentSlideIndex += direction;
-    showSlide(currentSlideIndex);
-}
+    function startAutoSlide() {
+        slideInterval = setInterval(() => {
+            currentSlideIndex++;
+            showSlide(currentSlideIndex);
+        }, 5000);
+    }
 
-function currentSlide(index) {
-    currentSlideIndex = index;
-    showSlide(currentSlideIndex);
-}
+    // Делаем функции глобальными для HTML-вызовов (onclick)
+    window.changeSlide = changeSlide;
+    window.goToSlide = goToSlide;
 
-setInterval(() => {
-    changeSlide(1);
-}, 5000);
+    // Показываем первый слайд
+    showSlide(0);
+    startAutoSlide();
+
+    // ========== ФОРМА ==========
+    const form = document.getElementById('contact-form');
+    const statusDiv = document.getElementById('form-status');
+
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            statusDiv.textContent = '✅ Спасибо! Заявка отправлена.';
+            statusDiv.style.color = 'green';
+            form.reset();
+            setTimeout(() => { statusDiv.textContent = ''; }, 5000);
+        });
+    }
+});
 
 // ========== ВЫБОР СМЕНЫ ==========
 function selectShift(name, dates, price) {
@@ -60,7 +91,7 @@ const form = document.getElementById('contact-form');
 const statusDiv = document.getElementById('form-status');
 
 // ВСТАВЬ СЮДА ССЫЛКУ НА GOOGLE APPS SCRIPT
-const SCRIPT_URL = 'https://script.google.com/macros/s/ТВОЯ_ССЫЛКА/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx3tUUiAWO6LsNw5Kh_Eu-qP0WjvBFj1rUBH2pvsxGhMqjBl3T8MIRcEwcGUruUDliwmQ/exec';
 
 if (form) {
     form.addEventListener('submit', async (e) => {
